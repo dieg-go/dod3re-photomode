@@ -15,10 +15,10 @@ void log_init(const wchar_t* dir)
 {
     std::lock_guard<std::mutex> lk(g_log_mu);
     if (g_log_fp) return;
-    std::wstring path = std::wstring(dir ? dir : L".") + L"\\dod3_freecam.log";
+    std::wstring path = std::wstring(dir ? dir : L".") + L"\\dod3re_photomode.log";
     g_log_fp = _wfopen(path.c_str(), L"w");
     if (g_log_fp) {
-        fprintf(g_log_fp, "[dod3-freecam] Log initialized\n");
+        fprintf(g_log_fp, "[dod3re-photomode] Log initialized\n");
         fflush(g_log_fp);
     }
 }
@@ -27,7 +27,7 @@ void log_shutdown()
 {
     std::lock_guard<std::mutex> lk(g_log_mu);
     if (g_log_fp) {
-        fprintf(g_log_fp, "[dod3-freecam] Log shutdown\n");
+        fprintf(g_log_fp, "[dod3re-photomode] Log shutdown\n");
         fclose(g_log_fp);
         g_log_fp = nullptr;
     }

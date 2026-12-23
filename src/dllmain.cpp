@@ -29,7 +29,7 @@ DWORD WINAPI init_thread(LPVOID)
     // Place log & config next to Sqex03Game.exe (Binaries\Win64\)
     const std::wstring exe_dir = get_module_dir(nullptr);
     dod3::log_init(exe_dir.c_str());
-    dod3::log_printf("[main] dod3_freecam.asi starting...");
+    dod3::log_printf("[main] dod3re_photomode.asi starting...");
 
     if (MH_Initialize() != MH_OK) {
         dod3::log_printf("[main] MH_Initialize failed");
@@ -56,7 +56,7 @@ DWORD WINAPI init_thread(LPVOID)
         dod3::log_printf("[main] overlay_init failed (continuing without ImGui overlay)");
     }
 
-    dod3::log_printf("[main] dod3_freecam.asi initialized successfully!");
+    dod3::log_printf("[main] dod3re_photomode.asi initialized successfully!");
     return 0;
 }
 

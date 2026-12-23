@@ -163,7 +163,7 @@ void face_cutscene_stop();
 bool face_cutscene_capture_body_pose(const char* pose_name, char* out_msg, size_t out_msg_sz);
 bool face_cutscene_capture_face_override(const char* expr_pose_name, char* out_msg, size_t out_msg_sz);
 
-// In-game Expression Editor API (gated behind DOD3_FACE_EDITOR=1 in dod3_freecam.ini)
+// In-game Expression Editor API (gated behind DOD3_FACE_EDITOR=1 in dod3re_photomode.ini)
 constexpr int kFaceBoneCount = 38;
 
 struct FaceBoneEdit {

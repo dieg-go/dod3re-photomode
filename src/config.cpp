@@ -12,10 +12,10 @@ namespace dod3 {
 namespace {
 
 const char* const kBindName[kBinds] = {
-    "DOD3_FREECAM_KEY",        "DOD3_FREECAM_FREEZE_KEY", "DOD3_FREECAM_HUD_KEY",    "DOD3_FREECAM_RESET_KEY",
-    "DOD3_FREECAM_FORWARD",    "DOD3_FREECAM_BACK",       "DOD3_FREECAM_LEFT",       "DOD3_FREECAM_RIGHT",
-    "DOD3_FREECAM_UP",         "DOD3_FREECAM_DOWN",       "DOD3_FREECAM_ROLL_LEFT",  "DOD3_FREECAM_ROLL_RIGHT",
-    "DOD3_FREECAM_FAST",       "DOD3_FREECAM_SLOW",       "DOD3_FREECAM_FOV_IN",     "DOD3_FREECAM_FOV_OUT",
+    "DOD3RE_PHOTOMODE_KEY",        "DOD3RE_PHOTOMODE_FREEZE_KEY", "DOD3RE_PHOTOMODE_HUD_KEY",    "DOD3RE_PHOTOMODE_RESET_KEY",
+    "DOD3RE_PHOTOMODE_FORWARD",    "DOD3RE_PHOTOMODE_BACK",       "DOD3RE_PHOTOMODE_LEFT",       "DOD3RE_PHOTOMODE_RIGHT",
+    "DOD3RE_PHOTOMODE_UP",         "DOD3RE_PHOTOMODE_DOWN",       "DOD3RE_PHOTOMODE_ROLL_LEFT",  "DOD3RE_PHOTOMODE_ROLL_RIGHT",
+    "DOD3RE_PHOTOMODE_FAST",       "DOD3RE_PHOTOMODE_SLOW",       "DOD3RE_PHOTOMODE_FOV_IN",     "DOD3RE_PHOTOMODE_FOV_OUT",
 };
 
 const char* const kBindDefaults[kBinds] = {
@@ -115,7 +115,7 @@ int config_parse_keys(const char* str, int* out_vks, int max_vks)
 void config_load(const wchar_t* dir, FreeCamConfig& cfg)
 {
     std::unordered_map<std::string, std::string> kv;
-    std::wstring path = std::wstring(dir ? dir : L".") + L"\\dod3_freecam.ini";
+    std::wstring path = std::wstring(dir ? dir : L".") + L"\\dod3re_photomode.ini";
     if (FILE* f = _wfopen(path.c_str(), L"r")) {
         char line[512];
         while (fgets(line, sizeof(line), f)) {
@@ -131,9 +131,9 @@ void config_load(const wchar_t* dir, FreeCamConfig& cfg)
             if (!k.empty()) kv[k] = v;
         }
         fclose(f);
-        log_printf("Loaded config from dod3_freecam.ini (%zu keys)", kv.size());
+        log_printf("Loaded config from dod3re_photomode.ini (%zu keys)", kv.size());
     } else {
-        log_printf("dod3_freecam.ini not found; using defaults");
+        log_printf("dod3re_photomode.ini not found; using defaults");
     }
 
     auto get_str = [&](const char* name) -> const char* {
@@ -153,20 +153,20 @@ void config_load(const wchar_t* dir, FreeCamConfig& cfg)
         return (d >= lo && d <= hi) ? (float)d : def;
     };
 
-    cfg.enabled = get_bool("DOD3_FREECAM", true);
-    cfg.cutscenes = get_bool("DOD3_FREECAM_CUTSCENES", true);
-    cfg.mouse_look = get_bool("DOD3_FREECAM_MOUSE", true);
-    cfg.world_up = get_bool("DOD3_FREECAM_WORLD_UP", false);
-    cfg.log_view = get_bool("DOD3_FREECAM_LOG", false);
-    cfg.start_frozen = get_bool("DOD3_FREECAM_START_FROZEN", true);
-    cfg.start_hide_hud = get_bool("DOD3_FREECAM_START_HIDE_HUD", true);
+    cfg.enabled = get_bool("DOD3RE_PHOTOMODE", true);
+    cfg.cutscenes = get_bool("DOD3RE_PHOTOMODE_CUTSCENES", true);
+    cfg.mouse_look = get_bool("DOD3RE_PHOTOMODE_MOUSE", true);
+    cfg.world_up = get_bool("DOD3RE_PHOTOMODE_WORLD_UP", false);
+    cfg.log_view = get_bool("DOD3RE_PHOTOMODE_LOG", false);
+    cfg.start_frozen = get_bool("DOD3RE_PHOTOMODE_START_FROZEN", true);
+    cfg.start_hide_hud = get_bool("DOD3RE_PHOTOMODE_START_HIDE_HUD", true);
     cfg.face_editor = get_bool("DOD3_FACE_EDITOR", false);
 
-    cfg.speed = get_float("DOD3_FREECAM_SPEED", 5.0f, 40000.0f, 600.0f);
-    cfg.sens = get_float("DOD3_FREECAM_SENS", 0.05f, 20.0f, 1.0f);
-    cfg.smooth = get_float("DOD3_FREECAM_SMOOTH", 0.0f, 0.9f, 0.35f);
-    cfg.accel = get_float("DOD3_FREECAM_ACCEL", 1.0f, 60.0f, 14.0f);
-    cfg.fov_step = get_float("DOD3_FREECAM_FOV_STEP", 0.5f, 30.0f, 2.0f);
+    cfg.speed = get_float("DOD3RE_PHOTOMODE_SPEED", 5.0f, 40000.0f, 600.0f);
+    cfg.sens = get_float("DOD3RE_PHOTOMODE_SENS", 0.05f, 20.0f, 1.0f);
+    cfg.smooth = get_float("DOD3RE_PHOTOMODE_SMOOTH", 0.0f, 0.9f, 0.35f);
+    cfg.accel = get_float("DOD3RE_PHOTOMODE_ACCEL", 1.0f, 60.0f, 14.0f);
+    cfg.fov_step = get_float("DOD3RE_PHOTOMODE_FOV_STEP", 0.5f, 30.0f, 2.0f);
 
     for (int b = 0; b < kBinds; b++) {
         const char* v = get_str(kBindName[b]);

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(dod3_freecam LANGUAGES C CXX)
+project(dod3re_photomode LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -28,8 +28,8 @@ target_include_directories(imgui PUBLIC
 )
 target_compile_definitions(imgui PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX _CRT_SECURE_NO_WARNINGS)
 
-# Main ASI mod (dod3_freecam.asi)
-add_library(dod3_freecam SHARED
+# Main ASI mod (dod3re_photomode.asi)
+add_library(dod3re_photomode SHARED
     src/dllmain.cpp
     src/log.cpp
     src/config.cpp
@@ -54,11 +54,11 @@ add_library(dod3_freecam SHARED
     src/overlay.cpp
     src/photomode_ui.cpp
 )
-target_include_directories(dod3_freecam PRIVATE src)
-target_link_libraries(dod3_freecam PRIVATE minhook imgui user32 xinput9_1_0 d3d11 dxgi)
-target_compile_definitions(dod3_freecam PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX _CRT_SECURE_NO_WARNINGS)
-set_target_properties(dod3_freecam PROPERTIES
-    OUTPUT_NAME "dod3_freecam"
+target_include_directories(dod3re_photomode PRIVATE src)
+target_link_libraries(dod3re_photomode PRIVATE minhook imgui user32 xinput9_1_0 d3d11 dxgi)
+target_compile_definitions(dod3re_photomode PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX _CRT_SECURE_NO_WARNINGS)
+set_target_properties(dod3re_photomode PROPERTIES
+    OUTPUT_NAME "dod3re_photomode"
     SUFFIX ".asi"
     PREFIX ""
 )
